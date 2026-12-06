@@ -153,9 +153,6 @@
         border-radius: 0;
         box-shadow: none;
       }
-      .status-bar {
-        padding-top: max(12px, env(safe-area-inset-top));
-      }
       .home-bottom-chrome,
       .step-footer,
       .sleep-footer,
@@ -209,27 +206,18 @@
       z-index: 0;
     }
 
-    /* Status bar */
+    /* Top safe-area spacer (fake clock/wifi/battery removed to avoid duplicates on phone) */
     .status-bar {
       position: relative;
       z-index: 5;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 26px 8px;
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
+      height: max(12px, env(safe-area-inset-top));
+      padding: 0;
       flex-shrink: 0;
     }
 
-    .status-bar.light-text { color: #FFFFFF; }
-    .status-bar.dark-text { color: #161B2E; }
-
-    .status-icons {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .status-bar > span,
+    .status-bar .status-icons {
+      display: none !important;
     }
 
     /* ================= SPLASH SCREEN ================= */
